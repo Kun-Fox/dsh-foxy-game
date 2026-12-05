@@ -166,6 +166,10 @@ test/           Node 内置测试
 
 MIT
 
+## 使用状态
+
+**未完全测试**，目前是自用测试版：不同游戏的窗口与截屏行为差异较大，遇到问题欢迎反馈。
+
 ## 遇到问题
 
 - 提交 [GitHub Issue](https://github.com/Kun-Fox/dsh-foxy-game/issues/new/choose)
