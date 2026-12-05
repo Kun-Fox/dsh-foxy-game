@@ -24,7 +24,7 @@
 - `F12` 全局紧急停止：已用 `keybd_event` 注入 F12 实测，能写入停止标志；启动时自动拉起隐藏热键进程，停止时清理。
 - 语音录音停止改为给 ffmpeg 发 `q` 正常收尾，避免直接 kill 留下损坏 WAV；真实麦克风录音仍待验证。
 - 麦克风设备改为从 `ffmpeg -list_devices` 枚举，UI 下拉选择；本机实测列出 UGREEN、Steam Streaming、VoiceMeeter、AMD 阵列、MEGATRON 五个音频输入，避免手填 dshow 名称。
-- 角色预设接入：UI 可从 `~/.dsh/foxy/presets` 选择 `personaPresetId`，视觉决策与按住说话的回复都会读取该 YAML 的 `persona` 块；实际读取 `foxy3` 得到 3,966 字人设，视觉提示仍以“只输出 JSON”收尾。
+- 角色预设接入：UI 可从 `~/.dsh/foxy/presets` 选择 `personaPresetId`，视觉决策与按住说话的回复都会读取该 YAML 的 `persona` 块；人设正文会原样进入提示词，视觉提示仍以“只输出 JSON”收尾。
 - 语音对话上下文：按住说话的回复会带上当前游戏窗口标题、上一轮画面分析、最近 8 轮对话，避免 Foxy 每句话都从零开始；回复仍限制两句话并走字幕/TTS。
 - PTT 静音门限：录音结束后先用 ffmpeg `volumedetect` 测平均音量，低于 `pttMinVolumeDb`（默认 -45 dB）直接丢弃，避免把环境噪声转成“嗯”。用 1 秒虚拟麦克风录音（31,662 B，-91 dB）和 SAPI 语音 WAV（-26.3 dB）验证了门限两侧。
 - PTT 空录音保护：注入 F8 短暂按下 120 ms 时 ffmpeg 会留下 0 字节 WAV；现在录制时长 <250 ms 或文件 <1 KB 直接跳过，不再把 EOFError 抛到 STT。实测 120 ms 快速按一下不报错、不转写；按住 1.5 秒虚拟静音被 -91 dB 门限丢弃。
