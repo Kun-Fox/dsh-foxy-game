@@ -1,5 +1,7 @@
 # dsh-foxy-game
 
+> 🖥️ **免 DSH 启动版**：[下载 Foxy 桌面版](https://github.com/Kun-Fox/dsh-foxy/releases/latest)——把 DeepSeek Harness 与全部 6 个 Foxy 插件打成一个独立目录，解压双击 `Foxy.exe` 即用，不必单独安装 DSH；数据存在程序目录 `data\` 下。
+
 让 Foxy 陪你玩游戏。不是“让模型看一张截图然后祈祷它能操作”，而是把**感知、决策、操作、交流**拆成可替换的适配器，先跑通一个可控的小闭环，再逐个游戏加适配。
 
 > 当前是 `0.1.29` 开发预览版。默认关闭所有自动操作；不会主动碰带反作弊的网游。
